@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroStats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="EuroStats-theme">
+
+    <header class="fs-header">
+        <div class="fs-logo" onclick="window.location.reload()">
+            <span class="logo-flash">Euro</span><span class="logo-score">Stats</span>
+        </div>
+        <div class="fs-tabs">
+            <button class="tab-link active" data-tab="matches">⚽ მატჩები</button>
+            <button class="tab-link" data-tab="calendar">📅 კალენდარი</button>
+            <button class="tab-link" data-tab="table">📊 ცხრილი</button>
+            <button class="tab-link" data-tab="teams">🛡️ კლუბები</button>
+        </div>
+    </header>
+
+    <main class="fs-container">
+        
+        <section id="tab-matches" class="tab-content">
+            <div class="filter-bar">
+                <button class="filter-btn active" id="filterAll">ყველა</button>
+                <button class="filter-btn" id="filterLive">🔴 LIVE (1)</button>
+            </div>
+            
+            <div class="league-row-header">
+                <div class="league-placeholder-icon">🏆</div>
+                <span>ევროპა: ჩემპიონთა ლიგა - ლიგის ეტაპი (მიმდინარე ტური)</span>
+            </div>
+            <div class="matches-list" id="matchesList"></div>
+        </section>
+
+        <section id="tab-calendar" class="tab-content hidden">
+            <div class="league-row-header">
+                <div class="league-placeholder-icon">📅</div>
+                <span>ევროპა: ჩემპიონთა ლიგა - მომდევნო ტურის განრიგი</span>
+            </div>
+            <div class="matches-list" id="calendarList"></div>
+        </section>
+
+        <section id="tab-table" class="tab-content hidden">
+            <div class="table-wrapper">
+                <table class="fs-table" id="fsLeagueTable">
+                    <thead>
+                        <tr><th>#</th><th>გუნდი</th><th>თ</th><th>ბ</th><th>ქ</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="tab-teams" class="tab-content hidden">
+            <div class="teams-grid" id="fsTeamsGrid"></div>
+        </section>
+
+        <section id="tab-details" class="tab-content hidden">
+            <button class="btn-back" id="backBtn">⬅️ უკან დაბრუნება</button>
+            
+            <div class="detail-match-center">
+                <div class="detail-team-block">
+                    <div id="detHomeLogo"></div>
+                    <h3 id="detHomeName">Home</h3>
+                </div>
+                <div class="detail-score-block">
+                    <h1 id="detScore">0 - 0</h1>
+                    <span id="detTime">დასრულდა</span>
+                </div>
+                <div class="detail-team-block">
+                    <div id="detAwayLogo"></div>
+                    <h3 id="detAwayName">Away</h3>
+                </div>
+            </div>
+
+            <div class="info-tabs">
+                <div class="info-box">
+                    <h4>📋 სასტარტო შემადგენლობები (Lineups)</h4>
+                    <ul id="detLineup" class="fs-list"></ul>
+                </div>
+                <div class="info-box">
+                    <h4>⚽ მატჩის სტატისტიკა და გოლები</h4>
+                    <ul id="detStats" class="fs-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-team-profile" class="tab-content hidden">
+            <button class="btn-back" id="backToTeamsBtn">⬅️ უკან დაბრუნება</button>
+            
+            <div class="profile-header-box">
+                <div id="profTeamLogo"></div>
+                <h2 id="profTeamName">კლუბის სახელი</h2>
+            </div>
+
+            <div class="info-box" style="margin-top: 15px;">
+                <h4>🏃 გუნდის სრული 11-კაციანი შემადგენლობა</h4>
+                <ul id="profPlayersList" class="fs-list"></ul>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
